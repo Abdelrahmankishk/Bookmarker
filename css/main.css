@@ -1,107 +1,374 @@
+:root {
+  --teal-900: #134e4a;
+  --teal-700: #0f766e;
+  --teal-200: #99f6e4;
+  --teal-100: #ccfbf1;
+  --page-bg: #f0fdfa;
+  --accent: #c2410c;
+  --accent-dark: #9a3412;
+  --danger: #dc2626;
+  --ease: 180ms ease;
+}
+
 body {
-  background-color: #f7ecde;
- 
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: var(--teal-900);
+  min-height: 100vh;
+  background-color: var(--page-bg);
+  background-image: radial-gradient(var(--teal-200) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
 }
 
-*::selection{
-    background-color: #FEC260;
+/* ---------- Brand ---------- */
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.6rem;
+  transform: rotate(-6deg);
+  animation: pop-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
-.container h1 {
-  color: #352e28;
-  font-family: "Pacifico", cursive;
-  font-size: 50px;
-  line-height: 60px;
-  font-weight: 500;
+
+h1 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  animation: rise 0.5s ease both;
 }
-h2 {
-  font-family: "Righteous", cursive;
-  font-size: 25px;
-  background-image: linear-gradient(to right, #3ca55c, #b5ac49);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+
+/* ---------- Panels ---------- */
+.panel {
+  position: relative;
+  background: #fff;
+  border: 2px solid var(--teal-200);
+  border-radius: 24px;
+  box-shadow: 6px 6px 0 var(--teal-200);
+  animation: rise 0.5s ease both;
 }
-h2 i{
-    background-image: linear-gradient(to right, #3ca55c, #b5ac49);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+
+.col-lg-7 .panel {
+  animation-delay: 0.1s;
 }
-label{
-    color: #212529;
-    font-family:  "PT Sans Caption", sans-serif;
+
+.panel-title {
+  font-size: 1.2rem;
+  font-weight: 800;
 }
+
+/* Ribbon on the add card */
+.add-panel .panel-title {
+  padding-right: 2.5rem;
+}
+
+.add-panel::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: 28px;
+  width: 30px;
+  height: 46px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+}
+
+@media (min-width: 992px) {
+  .add-panel {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+/* ---------- Form ---------- */
+.form-label {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.input-group-text {
+  background: var(--teal-100);
+  border: 2px solid var(--teal-200);
+  color: var(--teal-700);
+  border-radius: 14px 0 0 14px;
+  padding: 0 1rem;
+}
+
+.form-control {
+  min-height: 48px;
+  border: 2px solid var(--teal-200);
+  border-left: 0;
+  border-radius: 0 14px 14px 0;
+  color: var(--teal-900);
+  transition:
+    border-color var(--ease),
+    box-shadow var(--ease);
+}
+
+.form-control::placeholder {
+  color: #64748b;
+}
+
 .form-control:focus {
-    color: #212529;
-    background-color: #fff;
-    border-color: #d99c39;
-    outline: 0;
-    box-shadow: 0 0 0 0.25rem #fec26055;
-}
-.button .btn-submit{
-    color: #fff;
-    background-color: #d1512d;
-    border-color: #d1512d;
-}
-.button .btn-submit:hover{
-    background-color: #bb4120;
-    border-color: #a03315;
-}
-.btn-visit{
-    background-color: #9eb23b;
-    color: #fff;
-    border-color: #9eb23b;
-}
-#visit-icon{
-    background-color: #9eb23b;
-    border-color: #9eb23b;
-}
-.btn-visit:hover , .btn-visit:hover #visit-icon{
-    background-color: #8a9e23;
-    border-color: #8a9e23;
-    color: #fff;
+  border-color: var(--teal-700);
+  box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.25);
 }
 
-.delete i{
-    background-color: #dc3545;
+.form-control.is-valid {
+  border-color: var(--teal-700);
 }
-thead th{
-    font-family: "PT Sans Caption", sans-serif;
+
+.form-control.is-invalid {
+  border-color: var(--danger);
 }
-tbody td{
-    font-size: 16px;
-    font-family: "PT Sans Caption", sans-serif;
+
+.btn-submit {
+  min-height: 48px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  border: 0;
+  border-radius: 14px;
+  transition:
+    background-color var(--ease),
+    transform var(--ease);
 }
-.modal-header{
-    border-bottom: 0;
+
+.btn-submit:hover {
+  background: var(--accent-dark);
+  color: #fff;
+  transform: translateY(-2px);
 }
-.circles .first{
-    background-color: #F15F5D;
-    width: 20px;
-    height: 20px;
+
+.btn-submit:active {
+  transform: translateY(0);
 }
-.circles .second{
-    background-color: #FEBE2E;
-    width: 20px;
-    height: 20px;
+
+.btn:focus-visible {
+  outline: 3px solid var(--teal-700);
+  outline-offset: 2px;
 }
-.circles .third{
-    background-color: #4DB748;
-    width: 20px;
-    height: 20px;
+
+/* ---------- Table ---------- */
+.bookmark-wrap {
+  border: 2px solid var(--teal-200);
+  border-radius: 16px;
 }
-.modal-body p{
-    color: #352e28;
-    font-family: "Bree Serif", serif;
-    font-size: 21px;
-    line-height: 27.3px;
+
+.bookmark-table {
+  --bs-table-bg: #fff;
+  --bs-table-striped-bg: var(--page-bg);
+  --bs-table-hover-bg: var(--teal-100);
+  --bs-table-color: var(--teal-900);
 }
-.modal-body li{
-    color: #212529;
-    font-family: "PT Sans Caption", sans-serif;
-    font-size: 18px;
-    line-height: 24px;
-    padding: 0 5px;
-    padding-top: 10px;
+
+.bookmark-table thead th {
+  background: var(--teal-900);
+  color: #fff;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  padding: 0.9rem 0.75rem;
+  border: 0;
 }
-.modal-body .icon-color{
-    color: #bb4120;
+
+.bookmark-table td {
+  padding: 0.75rem;
+  border: 0;
+}
+
+.bookmark-table tbody tr {
+  transition: background-color var(--ease);
+  animation: rise 0.4s ease both;
+}
+
+.index-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--teal-100);
+  font-weight: 800;
+}
+
+.site-name {
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.site-name i {
+  color: var(--teal-700);
+  margin-right: 0.6rem;
+}
+
+.btn-visit,
+.btn-delete {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition:
+    background-color var(--ease),
+    color var(--ease),
+    transform var(--ease);
+}
+
+.btn-visit {
+  background: var(--teal-700);
+  color: #fff;
+  border: 2px solid var(--teal-700);
+}
+
+.btn-visit:hover {
+  background: var(--teal-900);
+  border-color: var(--teal-900);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-delete {
+  background: transparent;
+  color: var(--danger);
+  border: 2px solid var(--danger);
+}
+
+.btn-delete:hover {
+  background: var(--danger);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ---------- Modal ---------- */
+.modal-content {
+  border: 2px solid var(--teal-200);
+  border-radius: 24px;
+  color: var(--teal-900);
+}
+
+.modal-header {
+  border: 0;
+}
+
+.modal.fade .modal-dialog {
+  transform: scale(0.9) translateY(12px);
+  transition: transform 0.25s ease;
+}
+
+.modal.show .modal-dialog {
+  transform: none;
+}
+
+.circles .rounded-circle {
+  width: 12px;
+  height: 12px;
+}
+
+.circles .first {
+  background: #f87171;
+}
+
+.circles .second {
+  background: #fbbf24;
+}
+
+.circles .third {
+  background: #34d399;
+}
+
+.modal-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #fff;
+}
+
+#exampleModalLabel {
+  font-weight: 800;
+}
+
+.rules li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 0.5rem;
+  background: var(--page-bg);
+  border: 2px solid var(--teal-200);
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.icon-color {
+  color: var(--accent);
+}
+
+/* ---------- Animation ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: rotate(-6deg) scale(0.4);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(-6deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* Link this file after css/main.css (it uses the variables and the rise animation defined there) */
+.empty-state {
+  margin-top: 1rem;
+  padding: 2.5rem 1rem;
+  background: var(--page-bg);
+  border: 2px dashed var(--teal-200);
+  border-radius: 16px;
+  animation: rise 0.4s ease both;
+}
+
+.empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: var(--teal-100);
+  color: var(--teal-700);
+  font-size: 1.6rem;
+}
+
+.empty-text {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--teal-900);
 }
