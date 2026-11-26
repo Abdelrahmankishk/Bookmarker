@@ -25,6 +25,3 @@ Bookmark data is stored as an array of objects and saved in `localStorage`, allo
 | JavaScript | CRUD logic, validation, and DOM manipulation |
 | Bootstrap 5 | Responsive layout and components |
 | Font Awesome | Icons |
-
-
-No installation or build process is required.
