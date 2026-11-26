@@ -2,6 +2,7 @@ var bookmarkName = document.getElementById("bookmarkName");
 var Site = document.getElementById("Site");
 var display = document.getElementById("display");
 var exampleModal = document.getElementById("exampleModal");
+const noBookmarks = document.getElementById("noBookmarks");
 exampleModal.addEventListener("shown.bs.modal", function () {});
 var siteList = [];
 if (localStorage.getItem("siteList")) {
@@ -30,13 +31,19 @@ function addBookmark() {
     exampleModal.classList.remove("d-none");
   }
 }
-
+function toggleEmptyState(list) {
+  noBookmarks.classList.toggle("d-none", list.length > 0);
+}
 function clearInput() {
   bookmarkName.value = "";
   Site.value = "";
+
+  bookmarkName.classList.remove("is-valid");
+  Site.classList.remove("is-valid");
 }
 
 function displayBookmark(list = siteList) {
+  toggleEmptyState(siteList);
   var box = "";
   for (var i = 0; i < list.length; i++) {
     box += ` <tr>
