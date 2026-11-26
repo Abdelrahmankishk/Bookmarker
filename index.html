@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="pngwing.com.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=PT+Sans+Caption:wght@400;700&family=Pacifico&family=Righteous&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <title>Bookmark</title>
+</head>
+
+<body class="overflow-auto">
+    <div class="py-5">
+        <div class="container">
+            <h1 class="py-2 text-center">Bookmarker</h1>
+            <div class=" p-3 py-4 mt-5">
+                <h2 class="text-center mb-4">
+                    <i class="fa-solid fa-bookmark"></i>
+                    Bookmark your favorite sites
+                    <i class="fa-solid fa-bookmark"></i>
+                </h2>
+                <div class="pb-3 fw-semibold bookmarkName">
+                    <label class="py-2" for="bookmarkName">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                        &nbsp;Site Name
+                    </label>
+                    <input type="text" class="form-control pt-2" id="bookmarkName" oninput="checkValidation() " placeholder="Bookmark Name">
+                </div>
+                <div class="pb-3 fw-semibold SiteURL">
+                    <label class="py-2" for="Site">
+                        <i class="fa-solid fa-link"></i>
+                        &nbsp;Site URL
+                    </label>
+                    <input type="text" class="form-control pt-2" id="Site" oninput="checkValidation()" placeholder="Website URL">
+                </div>
+                <div class="text-center button">
+                    <button class="btn btn-submit mt-3 px-5"  data-bs-toggle="modal" data-bs-target="#exampleModal"
+                        onclick="addBookmark()">Submit</button>
+                </div>
+                <table class="table w-100 table-striped text-center mt-5">
+                    <thead>
+                        <tr>
+                            <th class="text-capitalize">index</th>
+                            <th class="text-capitalize">Website Name</th>
+                            <th class="text-capitalize">Visit</th>
+                            <th class="text-capitalize">Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody id="display">
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!-- Modal -->
+        <div class="modal color fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content p-4 ">
+                    <div class="modal-header p-0 mb-4">
+                        <h1 class="fs-5" id="exampleModalLabel">
+                            <div class="circles d-flex">
+                                <div class="rounded-circle first me-2"></div>
+                                <div class="rounded-circle second me-2"></div>
+                                <div class="rounded-circle third me-2"></div>
+                            </div>
+                        </h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-0">
+                        <p>Site Name or Url is not valid, Please follow the rules below :</p>
+                        <ol class="list-unstyled">
+                            <li><i class="icon-color fa-solid fa-circle-arrow-right"></i>
+                               &nbsp;Site name must contain at least 3 characters
+                            </li>
+                            <li><i class="icon-color fa-solid fa-circle-arrow-right"></i>
+                                &nbsp;Site URL must be a valid one
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

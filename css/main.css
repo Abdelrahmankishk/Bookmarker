@@ -1,0 +1,107 @@
+body {
+  background-color: #f7ecde;
+ 
+}
+
+*::selection{
+    background-color: #FEC260;
+}
+.container h1 {
+  color: #352e28;
+  font-family: "Pacifico", cursive;
+  font-size: 50px;
+  line-height: 60px;
+  font-weight: 500;
+}
+h2 {
+  font-family: "Righteous", cursive;
+  font-size: 25px;
+  background-image: linear-gradient(to right, #3ca55c, #b5ac49);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+h2 i{
+    background-image: linear-gradient(to right, #3ca55c, #b5ac49);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+label{
+    color: #212529;
+    font-family:  "PT Sans Caption", sans-serif;
+}
+.form-control:focus {
+    color: #212529;
+    background-color: #fff;
+    border-color: #d99c39;
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem #fec26055;
+}
+.button .btn-submit{
+    color: #fff;
+    background-color: #d1512d;
+    border-color: #d1512d;
+}
+.button .btn-submit:hover{
+    background-color: #bb4120;
+    border-color: #a03315;
+}
+.btn-visit{
+    background-color: #9eb23b;
+    color: #fff;
+    border-color: #9eb23b;
+}
+#visit-icon{
+    background-color: #9eb23b;
+    border-color: #9eb23b;
+}
+.btn-visit:hover , .btn-visit:hover #visit-icon{
+    background-color: #8a9e23;
+    border-color: #8a9e23;
+    color: #fff;
+}
+
+.delete i{
+    background-color: #dc3545;
+}
+thead th{
+    font-family: "PT Sans Caption", sans-serif;
+}
+tbody td{
+    font-size: 16px;
+    font-family: "PT Sans Caption", sans-serif;
+}
+.modal-header{
+    border-bottom: 0;
+}
+.circles .first{
+    background-color: #F15F5D;
+    width: 20px;
+    height: 20px;
+}
+.circles .second{
+    background-color: #FEBE2E;
+    width: 20px;
+    height: 20px;
+}
+.circles .third{
+    background-color: #4DB748;
+    width: 20px;
+    height: 20px;
+}
+.modal-body p{
+    color: #352e28;
+    font-family: "Bree Serif", serif;
+    font-size: 21px;
+    line-height: 27.3px;
+}
+.modal-body li{
+    color: #212529;
+    font-family: "PT Sans Caption", sans-serif;
+    font-size: 18px;
+    line-height: 24px;
+    padding: 0 5px;
+    padding-top: 10px;
+}
+.modal-body .icon-color{
+    color: #bb4120;
+}
